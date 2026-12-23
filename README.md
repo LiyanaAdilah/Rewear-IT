@@ -1,7 +1,9 @@
 # ReWear & Share
 
 Open this folder in VS Code, then open `index.html` in your browser
-(or right-click it and choose "Open with Live Server").
+(or right-click it and choose "Open with Live Server"). 
+
+You also can directly click this link https://liyanaadilah.github.io/Rewear-IT/
 
 Demo login: alex@gmail.com / Rewear@123
 
