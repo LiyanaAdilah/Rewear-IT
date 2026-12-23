@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in | Rewear IT</title>
+  <link rel="icon" href="images/favicon.png" />
+
+  <!-- Bold cool cursive Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/common.css" />
+  <style>
+    :root {
+      --raspberry: #bf2b54;
+      --grapefruit: #da6c81;
+      --vanilla: #f5e9d0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Solid Raspberry top bar, header, and footer (full width, centered) */
+    .top,
+    header,
+    footer {
+      width: 100% !important;
+      max-width: none !important;
+      background: var(--raspberry) !important;
+      background-image: none !important;
+      color: var(--vanilla) !important;
+      border: none !important;
+      text-align: center !important;
+      box-sizing: border-box;
+    }
+
+    .top {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    header {
+      padding: 8px 20px 20px !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    header h1 {
+      font-family: "Kaushan Script", cursive !important;
+      font-weight: 700 !important;
+      font-size: 2.8rem !important;
+      color: var(--vanilla) !important;
+      text-align: center !important;
+      margin: 0 auto !important;
+      width: 100% !important;
+    }
+
+    footer {
+      padding: 18px 16px !important;
+      margin-top: auto !important;
+    }
+
+    /* Full-width animated yellow clothes background (no external image file needed) */
+    @keyframes panClothes {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: 240px 240px;
+      }
+    }
+
+    main {
+      flex: 1 !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 48px 16px !important;
+      box-sizing: border-box;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background-color: #fff6c9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f6c69c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 22l8 4-2 10 8 18H22l8-18-2-10 8-4z'/%3E%3Cpath d='M31 36h10'/%3E%3Crect x='92' y='28' width='28' height='22' rx='4'/%3E%3Cpath d='M99 28v-5a7 7 0 0 1 14 0v5'/%3E%3Cpath d='M92 36h28'/%3E%3Crect x='154' y='28' width='16' height='11' rx='5'/%3E%3Crect x='176' y='28' width='16' height='11' rx='5'/%3E%3Cpath d='M170 33h6M154 31l-4-2M192 31l4-2'/%3E%3Cpath d='M206 50c0-10 6-16 14-16s14 6 14 16'/%3E%3Cpath d='M200 50h40c-2 6-8 8-20 8s-18-2-20-8z'/%3E%3Cpath d='M28 96l-10 10 6 8 6-6v30h24v-30l6 6 6-8-10-10-8 6h-12l-8-6z'/%3E%3Cpath d='M42 102v36'/%3E%3Cpath d='M96 100h20l8 28H88l8-28z'/%3E%3Cpath d='M102 100l-3 28M110 100l3 28'/%3E%3Cpath d='M158 92h14v28l12 8v10h-26v-46z'/%3E%3Cpath d='M158 132h26M162 102h4M162 110h4'/%3E%3Ccircle cx='216' cy='116' r='11'/%3E%3Cpath d='M211 105v-10h10v10M211 127v10h10v-10'/%3E%3Cpath d='M216 111v5l3 3'/%3E%3Cpath d='M24 172l-10 8 6 9 6-5v26h26v-26l6 5 6-9-10-8c-2 4-6 6-13 6s-11-2-13-6z'/%3E%3Cpath d='M88 178h34l-3 34H91l-3-34z'/%3E%3Cpath d='M97 178v-7a8 8 0 0 1 16 0v7'/%3E%3Cpath d='M152 198l12-16 8 8c6 6 14 8 22 8v6h-42v-6z'/%3E%3Cpath d='M154 204v8h4v-8'/%3E%3Cpath d='M202 178h28l4 24h-12l-2-10h-8l-2 10h-12l4-24z'/%3E%3Cpath d='M202 184h28'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-repeat: repeat !important;
+      background-size: 240px 240px !important;
+      animation: panClothes 36s linear infinite !important;
+    }
+
+    /* Login card styling */
+    #login.box {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-radius: 16px !important;
+      border: 1px solid var(--vanilla) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+      padding: 32px !important;
+      width: 100%;
+      max-width: 380px !important;
+      margin: 0 auto !important;
+    }
+
+    /* Hide any old "Show password" button injected by common.js / login.js */
+    #login-form button:not(#eye-toggle):not(#login-btn),
+    .show-pw,
+    label:has(input[type="checkbox"]) {
+      display: none !important;
+    }
+
+    /* Password input with clean eye icon button on the right */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .password-wrap input {
+      width: 100%;
+      padding-right: 42px !important;
+      box-sizing: border-box;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px !important;
+      margin: 0 !important;
+      cursor: pointer;
+      color: #111;
+      width: auto !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">Preloved fashion, loved again</div>
+  <header>
+    <h1>Rewear IT</h1>
+  </header>
+
+  <main>
+    <section id="login" class="box narrow">
+      <img class="logo" src="images/logo.png" alt="Rewear IT logo"
+        style="display: block; width: 150px; margin: 0 auto 12px;" />
+      <h2>Welcome back!</h2>
+      <form id="login-form" novalidate>
+        <label>
+          Email (@gmail.com)
+          <input id="login-email" />
+        </label>
+        <label>
+          Password
+          <span class="password-wrap">
+            <input id="login-password" type="password" />
+            <button type="button" id="eye-toggle" class="eye-btn" aria-label="Show password">
+              <!-- Open eye icon (password hidden) -->
+              <svg id="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3.5" fill="currentColor"></circle>
+              </svg>
+
+              <!-- Slashed eye icon (password visible) -->
+              <svg id="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3.5" fill="currentColor"></circle>
+                <line x1="3" y1="3" x2="21" y2="21" stroke="#fff" stroke-width="4"></line>
+                <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2"></line>
+              </svg>
+            </button>
+          </span>
+        </label>
+        <p class="msg" id="login-msg"></p>
+        <button id="login-btn">Log in</button>
+        <a class="btn alt" id="to-signup" href="signup.html">Create new account</a>
+      </form>
+      <p>Demo: alex@gmail.com / Rewear@123</p>
+    </section>
+  </main>
+
+  <footer><b>Rewear IT</b><br />Buy preloved, waste less.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    // Eye icon toggle
+    const pwInput = document.getElementById("login-password");
+    const eyeBtn = document.getElementById("eye-toggle");
+    const iconEye = document.getElementById("icon-eye");
+    const iconEyeOff = document.getElementById("icon-eye-off");
+
+    eyeBtn.addEventListener("click", () => {
+      const isHidden = pwInput.type === "password";
+      pwInput.type = isHidden ? "text" : "password";
+      iconEye.style.display = isHidden ? "none" : "block";
+      iconEyeOff.style.display = isHidden ? "block" : "none";
+      eyeBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+
+    // Extra safety: remove any "Show password" button injected by common.js/login.js
+    document.querySelectorAll("#login-form button").forEach((btn) => {
+      if (btn.textContent.trim().toLowerCase().includes("show password")) {
+        btn.remove();
+      }
+    });
+  </script>
+</body>
+
+</html>

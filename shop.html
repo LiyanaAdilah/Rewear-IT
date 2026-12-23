@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop | Rewear IT</title>
+  <link rel="icon" href="images/favicon.png" />
+
+  <!-- Bold cool cursive Google Font (same as login page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+  <style>
+    :root {
+      --raspberry: #bf2b54;
+      --grapefruit: #da6c81;
+      --vanilla: #f5e9d0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Solid Raspberry top bar, header, and footer (same as login page) */
+    .top,
+    header,
+    footer {
+      width: 100% !important;
+      max-width: none !important;
+      background: var(--raspberry) !important;
+      background-image: none !important;
+      color: var(--vanilla) !important;
+      border: none !important;
+      text-align: center !important;
+      box-sizing: border-box;
+    }
+
+    .top {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    header {
+      padding: 10px 20px 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-family: "Kaushan Script", cursive !important;
+      font-weight: 700 !important;
+      font-size: 2.8rem !important;
+      color: var(--vanilla) !important;
+      text-align: center !important;
+      margin: 0 auto !important;
+      width: 100% !important;
+    }
+
+    /* Navigation links styled to match Raspberry / Vanilla theme */
+    header nav#nav {
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    header nav#nav a,
+    header nav#nav button#logout {
+      color: var(--vanilla) !important;
+      background: transparent !important;
+      border: none !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      box-shadow: none !important;
+    }
+
+    header nav#nav a:hover,
+    header nav#nav button#logout:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 18px 16px !important;
+      margin-top: auto !important;
+    }
+
+    /* Full-width animated yellow clothes background (same as login page) */
+    @keyframes panClothes {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: 240px 240px;
+      }
+    }
+
+    main {
+      flex: 1 !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 0 48px !important;
+      box-sizing: border-box;
+      background-color: #fff6c9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f6c69c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 22l8 4-2 10 8 18H22l8-18-2-10 8-4z'/%3E%3Cpath d='M31 36h10'/%3E%3Crect x='92' y='28' width='28' height='22' rx='4'/%3E%3Cpath d='M99 28v-5a7 7 0 0 1 14 0v5'/%3E%3Cpath d='M92 36h28'/%3E%3Crect x='154' y='28' width='16' height='11' rx='5'/%3E%3Crect x='176' y='28' width='16' height='11' rx='5'/%3E%3Cpath d='M170 33h6M154 31l-4-2M192 31l4-2'/%3E%3Cpath d='M206 50c0-10 6-16 14-16s14 6 14 16'/%3E%3Cpath d='M200 50h40c-2 6-8 8-20 8s-18-2-20-8z'/%3E%3Cpath d='M28 96l-10 10 6 8 6-6v30h24v-30l6 6 6-8-10-10-8 6h-12l-8-6z'/%3E%3Cpath d='M42 102v36'/%3E%3Cpath d='M96 100h20l8 28H88l8-28z'/%3E%3Cpath d='M102 100l-3 28M110 100l3 28'/%3E%3Cpath d='M158 92h14v28l12 8v10h-26v-46z'/%3E%3Cpath d='M158 132h26M162 102h4M162 110h4'/%3E%3Ccircle cx='216' cy='116' r='11'/%3E%3Cpath d='M211 105v-10h10v10M211 127v10h10v-10'/%3E%3Cpath d='M216 111v5l3 3'/%3E%3Cpath d='M24 172l-10 8 6 9 6-5v26h26v-26l6 5 6-9-10-8c-2 4-6 6-13 6s-11-2-13-6z'/%3E%3Cpath d='M88 178h34l-3 34H91l-3-34z'/%3E%3Cpath d='M97 178v-7a8 8 0 0 1 16 0v7'/%3E%3Cpath d='M152 198l12-16 8 8c6 6 14 8 22 8v6h-42v-6z'/%3E%3Cpath d='M154 204v8h4v-8'/%3E%3Cpath d='M202 178h28l4 24h-12l-2-10h-8l-2 10h-12l4-24z'/%3E%3Cpath d='M202 184h28'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-repeat: repeat !important;
+      background-size: 240px 240px !important;
+      animation: panClothes 36s linear infinite !important;
+    }
+
+    /* Remove inner width restriction so the hero banner & ticker are full width */
+    #shop {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Full-width model carousel frame (no left text) */
+    .hero {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 36px 0 !important;
+      border-radius: 0 !important;
+      box-sizing: border-box;
+      display: block !important;
+      background: #f9cbd6 !important;
+      overflow: hidden !important;
+    }
+
+    /* Seamless marquee moving LEFT -> RIGHT */
+    @keyframes moveLeftToRight {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    .hero .cards-track {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      width: max-content !important;
+      animation: moveLeftToRight 30s linear infinite !important;
+      padding: 18px 0;
+      /* Use padding-right on images instead of gap so the -50% loop is 100% seamless */
+      gap: 0 !important;
+    }
+
+    .hero .cards-track img {
+      flex: 0 0 auto !important;
+      width: 190px !important;
+      height: 240px !important;
+      object-fit: cover !important;
+      border: 6px solid #ffffff !important;
+      border-radius: 10px !important;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14) !important;
+      position: static !important;
+      margin: 0 28px 0 0 !important;
+      background: #fff;
+    }
+
+    /* Subtle alternating float (odd up, even down) while moving across */
+    @keyframes floatUp {
+
+      0%,
+      100% {
+        transform: translateY(-12px) rotate(-1.5deg);
+      }
+
+      50% {
+        transform: translateY(-2px) rotate(1deg);
+      }
+    }
+
+    @keyframes floatDown {
+
+      0%,
+      100% {
+        transform: translateY(12px) rotate(1.5deg);
+      }
+
+      50% {
+        transform: translateY(2px) rotate(-1deg);
+      }
+    }
+
+    .hero .cards-track img:nth-child(odd) {
+      animation: floatUp 3.6s ease-in-out infinite;
+    }
+
+    .hero .cards-track img:nth-child(even) {
+      animation: floatDown 3.6s ease-in-out infinite;
+    }
+
+    /* Moving text ticker bar right below the model frame */
+    .ticker-bar {
+      width: 100% !important;
+      background: var(--raspberry);
+      color: var(--vanilla);
+      overflow: hidden;
+      padding: 12px 0;
+      margin: 0 0 32px 0 !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .ticker-track {
+      display: flex !important;
+      width: max-content !important;
+      animation: moveLeftToRight 22s linear infinite !important;
+    }
+
+    .ticker-track span {
+      flex: 0 0 auto;
+      padding-right: 0 !important;
+    }
+
+    /* Hide the old green perks box */
+    .perks {
+      display: none !important;
+    }
+
+    /* Keep Fresh picks heading, filter, and product grid nicely centered */
+    #picks,
+    #shop>label,
+    #shop-msg,
+    #products {
+      max-width: 1120px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">Preloved fashion, loved again</div>
+  <header>
+    <h1>Rewear IT</h1>
+    <nav id="nav">
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="contacts.html">Delivery contacts</a>
+      <a href="password.html">Change password</a>
+      <button id="logout">Log out</button>
+    </nav>
+
+
+  </header>
+  <main>
+    <section id="shop">
+      <!-- Full-width moving model frame (duplicated once for seamless loop) -->
+      <div class="hero" aria-label="Model showcase">
+        <div class="cards-track">
+          <img src="images/studio_01.png" alt="Model 1" />
+          <img src="images/studio_02.png" alt="Model 2" />
+          <img src="images/studio_03.png" alt="Model 3" />
+          <img src="images/studio_04.png" alt="Model 4" />
+          <img src="images/studio_05.png" alt="Model 5" />
+          <img src="images/studio_06.png" alt="Model 6" />
+          <img src="images/studio_07.png" alt="Model 7" />
+          <img src="images/studio_08.png" alt="Model 8" />
+          <img src="images/studio_09.png" alt="Model 9" />
+          <img src="images/studio_10.png" alt="Model 10" />
+          <!-- Duplicate set for smooth endless looping -->
+          <img src="images/studio_01.png" alt="" aria-hidden="true" />
+          <img src="images/studio_02.png" alt="" aria-hidden="true" />
+          <img src="images/studio_03.png" alt="" aria-hidden="true" />
+          <img src="images/studio_04.png" alt="" aria-hidden="true" />
+          <img src="images/studio_05.png" alt="" aria-hidden="true" />
+          <img src="images/studio_06.png" alt="" aria-hidden="true" />
+          <img src="images/studio_07.png" alt="" aria-hidden="true" />
+          <img src="images/studio_08.png" alt="" aria-hidden="true" />
+          <img src="images/studio_09.png" alt="" aria-hidden="true" />
+          <img src="images/studio_10.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <!-- Running marquee bar right below the model frame -->
+      <div class="ticker-bar" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Gives clothes a second life - Budget prices - Easy checkout - Gives clothes a second life - Budget
+            prices - Easy checkout - Gives clothes a second life - Budget prices - Easy checkout -&nbsp;</span>
+          <span>Gives clothes a second life - Budget prices - Easy checkout - Gives clothes a second life - Budget
+            prices - Easy checkout - Gives clothes a second life - Budget prices - Easy checkout -&nbsp;</span>
+        </div>
+      </div>
+
+
+      <h3 id="picks">Fresh picks</h3>
+      <label>
+        Category
+        <select id="category">
+          <option>All</option>
+          <option>Tops</option>
+          <option>Pants</option>
+          <option>Dresses</option>
+          <option>Bags</option>
+        </select>
+      </label>
+      <p class="msg ok" id="shop-msg"></p>
+      <div class="grid" id="products"></div>
+    </section>
+  </main>
+  <footer><b>Rewear IT</b><br />Buy preloved, waste less.</footer>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+  <script>
+    document.getElementById("logout")?.addEventListener(
+      "click",
+      (e) => {
+        if (!confirm("Are you sure you want to log out?")) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+  </script>
+
+</body>
+
+</html>

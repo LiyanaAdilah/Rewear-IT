@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart | Rewear IT</title>
+  <link rel="icon" href="images/favicon.png" />
+
+  <!-- Bold cool cursive Google Font (same as login page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/common.css" />
+  <style>
+    :root {
+      --raspberry: #bf2b54;
+      --grapefruit: #da6c81;
+      --vanilla: #f5e9d0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Solid Raspberry top bar, header, and footer (same as login page) */
+    .top,
+    header,
+    footer {
+      width: 100% !important;
+      max-width: none !important;
+      background: var(--raspberry) !important;
+      background-image: none !important;
+      color: var(--vanilla) !important;
+      border: none !important;
+      text-align: center !important;
+      box-sizing: border-box;
+    }
+
+    .top {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    header {
+      padding: 10px 20px 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-family: "Kaushan Script", cursive !important;
+      font-weight: 700 !important;
+      font-size: 2.8rem !important;
+      color: var(--vanilla) !important;
+      text-align: center !important;
+      margin: 0 auto !important;
+      width: 100% !important;
+    }
+
+    /* Navigation links styled to match Raspberry / Vanilla theme */
+    header nav#nav {
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    header nav#nav a,
+    header nav#nav button#logout {
+      color: var(--vanilla) !important;
+      background: transparent !important;
+      border: none !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      box-shadow: none !important;
+    }
+
+    header nav#nav a:hover,
+    header nav#nav button#logout:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 18px 16px !important;
+      margin-top: auto !important;
+    }
+
+    /* Full-width animated yellow clothes background (same as login page) */
+    @keyframes panClothes {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: 240px 240px;
+      }
+    }
+
+    main {
+      flex: 1 !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 42px 16px !important;
+      box-sizing: border-box;
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      background-color: #fff6c9 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f6c69c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 22l8 4-2 10 8 18H22l8-18-2-10 8-4z'/%3E%3Cpath d='M31 36h10'/%3E%3Crect x='92' y='28' width='28' height='22' rx='4'/%3E%3Cpath d='M99 28v-5a7 7 0 0 1 14 0v5'/%3E%3Cpath d='M92 36h28'/%3E%3Crect x='154' y='28' width='16' height='11' rx='5'/%3E%3Crect x='176' y='28' width='16' height='11' rx='5'/%3E%3Cpath d='M170 33h6M154 31l-4-2M192 31l4-2'/%3E%3Cpath d='M206 50c0-10 6-16 14-16s14 6 14 16'/%3E%3Cpath d='M200 50h40c-2 6-8 8-20 8s-18-2-20-8z'/%3E%3Cpath d='M28 96l-10 10 6 8 6-6v30h24v-30l6 6 6-8-10-10-8 6h-12l-8-6z'/%3E%3Cpath d='M42 102v36'/%3E%3Cpath d='M96 100h20l8 28H88l8-28z'/%3E%3Cpath d='M102 100l-3 28M110 100l3 28'/%3E%3Cpath d='M158 92h14v28l12 8v10h-26v-46z'/%3E%3Cpath d='M158 132h26M162 102h4M162 110h4'/%3E%3Ccircle cx='216' cy='116' r='11'/%3E%3Cpath d='M211 105v-10h10v10M211 127v10h10v-10'/%3E%3Cpath d='M216 111v5l3 3'/%3E%3Cpath d='M24 172l-10 8 6 9 6-5v26h26v-26l6 5 6-9-10-8c-2 4-6 6-13 6s-11-2-13-6z'/%3E%3Cpath d='M88 178h34l-3 34H91l-3-34z'/%3E%3Cpath d='M97 178v-7a8 8 0 0 1 16 0v7'/%3E%3Cpath d='M152 198l12-16 8 8c6 6 14 8 22 8v6h-42v-6z'/%3E%3Cpath d='M154 204v8h4v-8'/%3E%3Cpath d='M202 178h28l4 24h-12l-2-10h-8l-2 10h-12l4-24z'/%3E%3Cpath d='M202 184h28'/%3E%3C/g%3E%3C/svg%3E") !important;
+      background-repeat: repeat !important;
+      background-size: 240px 240px !important;
+      animation: panClothes 36s linear infinite !important;
+    }
+
+    /* Standardized Cart Card */
+    #cart.box {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-radius: 16px !important;
+      border: 1px solid var(--vanilla) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+      padding: 32px !important;
+      width: 100%;
+      max-width: 560px !important;
+      margin: 0 auto !important;
+      box-sizing: border-box;
+    }
+
+    #cart h2 {
+      color: var(--raspberry);
+      margin-top: 0;
+    }
+
+    /* Cart items list styling */
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: #fffdf8;
+      border: 1px solid var(--vanilla);
+      border-radius: 8px;
+    }
+
+    .btn-remove-item {
+      padding: 4px 10px !important;
+      font-size: 0.85rem !important;
+      border-radius: 6px !important;
+      border: 1px solid var(--grapefruit) !important;
+      background: transparent !important;
+      color: var(--raspberry) !important;
+      cursor: pointer;
+    }
+
+    .btn-remove-item:hover {
+      background: var(--vanilla) !important;
+    }
+
+    .cart-total-line {
+      margin: 12px 0 4px;
+      font-size: 1.05rem;
+      color: #222;
+    }
+
+    .cart-empty {
+      color: #666;
+      font-style: italic;
+      margin: 8px 0 14px;
+    }
+
+    #deliver {
+      width: 100%;
+      padding: 9px 12px;
+      margin-top: 6px;
+      border: 1px solid #d8d0c5;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    /* QR Payment & Receipt Upload Box */
+    .payment-section {
+      margin-top: 22px;
+      padding: 20px;
+      background: #fffdf8;
+      border: 2px dashed var(--grapefruit);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .payment-section h3 {
+      margin: 0 0 8px;
+      color: var(--raspberry);
+      font-size: 1.15rem;
+    }
+
+    .payment-section p.hint {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .qr-box {
+      display: inline-block;
+      padding: 12px;
+      background: #ffffff;
+      border: 2px solid var(--vanilla);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .qr-box img {
+      display: block;
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .qr-box small {
+      display: block;
+      margin-top: 8px;
+      color: #666;
+      font-weight: 600;
+    }
+
+    /* Upload / Camera action buttons */
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .receipt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--raspberry);
+      background: #ffffff;
+      color: var(--raspberry);
+      transition: all 0.2s ease;
+    }
+
+    .receipt-btn:hover {
+      background: var(--vanilla);
+    }
+
+    .receipt-btn.primary {
+      background: var(--grapefruit);
+      border-color: var(--grapefruit);
+      color: #ffffff;
+    }
+
+    .receipt-btn.primary:hover {
+      background: var(--raspberry);
+      border-color: var(--raspberry);
+    }
+
+    /* Hide native file inputs */
+    .hidden-input {
+      display: none;
+    }
+
+    /* Receipt preview area */
+    #receipt-preview-wrap {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--vanilla);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #receipt-preview-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    #receipt-file-name {
+      font-size: 0.85rem;
+      color: #333;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    #clear-receipt {
+      margin-top: 8px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      border: 1px solid var(--grapefruit);
+      background: transparent;
+      color: var(--raspberry);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Primary Place order button styled to match theme */
+    #checkout {
+      background: var(--raspberry) !important;
+      color: var(--vanilla) !important;
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 10px 22px !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    #checkout:hover {
+      background: var(--grapefruit) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">Preloved fashion, loved again</div>
+  <header>
+    <h1>Rewear IT</h1>
+    <nav id="nav">
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="contacts.html">Delivery contacts</a>
+      <a href="password.html">Change password</a>
+      <button id="logout">Log out</button>
+    </nav>
+
+  </header>
+
+  <main>
+    <section id="cart" class="box">
+      <h2>Your cart</h2>
+      <div id="cart-list"></div>
+
+      <label style="display: block; font-weight: 600; font-size: 0.9rem; margin-top: 14px;">
+        Deliver to
+        <select id="deliver"></select>
+        <small style="display: block; margin-top: 4px; font-weight: 400; color: #555;">
+          Need to send to another name or place?
+          <a href="profile.html" style="color: #bf2b54; font-weight: 600;">Add delivery contact in Profile</a>
+        </small>
+      </label>
+
+      <!-- QR Code Payment & Receipt Proof Section -->
+      <div class="payment-section">
+        <h3>Scan QR to Pay</h3>
+        <p class="hint">Scan the QR code below, then upload or snap a photo of your payment receipt.</p>
+
+        <div class="qr-box">
+          <!-- Replace src with your actual QR image filename inside images/ (e.g. images/payment-qr.png) -->
+          <img src="images/payment-qr.png" alt="Payment QR Code"
+            onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=ReWear-and-Share-Payment'" />
+          <small>Rewear IT • DuitNow QR</small>
+        </div>
+
+        <div>
+          <strong style="color: #bf2b54; font-size: 0.95rem;">Submit Receipt Proof</strong>
+          <div class="receipt-actions">
+            <!-- Take Picture (opens camera on mobile) -->
+            <label for="receipt-camera" class="receipt-btn primary">
+              📷 Take picture
+            </label>
+            <input type="file" id="receipt-camera" class="hidden-input" accept="image/*" capture="environment" />
+
+            <!-- Upload File (images or PDF) -->
+            <label for="receipt-upload" class="receipt-btn">
+              📁 Upload file
+            </label>
+            <input type="file" id="receipt-upload" class="hidden-input" accept="image/*,.pdf" />
+          </div>
+
+          <!-- Live Preview -->
+          <div id="receipt-preview-wrap">
+            <img id="receipt-preview-img" alt="Receipt preview" />
+            <div id="receipt-file-name"></div>
+            <button type="button" id="clear-receipt">Remove receipt</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="msg" id="cart-msg"></p>
+      <button id="checkout">Place order</button>
+    </section>
+  </main>
+
+  <footer><b>Rewear IT</b><br />Buy preloved, waste less.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Handle Take Picture & Upload File preview
+    const cameraInput = document.getElementById("receipt-camera");
+    const uploadInput = document.getElementById("receipt-upload");
+    const previewWrap = document.getElementById("receipt-preview-wrap");
+    const previewImg = document.getElementById("receipt-preview-img");
+    const fileNameEl = document.getElementById("receipt-file-name");
+    const clearBtn = document.getElementById("clear-receipt");
+
+    function handleReceiptFile(file) {
+      if (!file) return;
+      fileNameEl.textContent = "Attached: " + file.name;
+      previewWrap.style.display = "block";
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          previewImg.src = e.target.result;
+          previewImg.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewImg.style.display = "none";
+        previewImg.src = "";
+      }
+    }
+
+    cameraInput.addEventListener("change", (e) => handleReceiptFile(e.target.files[0]));
+    uploadInput.addEventListener("change", (e) => handleReceiptFile(e.target.files[0]));
+
+    clearBtn.addEventListener("click", () => {
+      if (!confirm("Are you sure you want to remove the attached receipt?")) return;
+      cameraInput.value = "";
+      uploadInput.value = "";
+      previewImg.src = "";
+      previewImg.style.display = "none";
+      fileNameEl.textContent = "";
+      previewWrap.style.display = "none";
+    });
+
+    // Confirmation before logging out
+    const logoutBtn = document.getElementById("logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener(
+        "click",
+        (e) => {
+          if (!confirm("Are you sure you want to log out?")) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    }
+  </script>
+</body>
+
+</html>

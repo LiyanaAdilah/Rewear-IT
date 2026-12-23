@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account | Rewear IT</title>
+    <link rel="icon" href="images/favicon.png" />
+    <link rel="stylesheet" href="css/common.css" />
+  </head>
+  <body>
+    <div class="top">Preloved fashion, loved again</div>
+    <header>
+      <h1>
+        <img
+          class="logo"
+          src="images/logo.png"
+          alt=""
+          style="height: 52px; vertical-align: middle; margin-right: 8px"
+        />Rewear IT
+      </h1>
+    </header>
+    <main>
+      <section id="signup" class="box narrow">
+        <h2>Create account</h2>
+        <form id="signup-form" novalidate>
+          <label>Full name *<input id="su-name" /></label
+          ><label>Phone number * (e.g. 0123456789)<input id="su-phone" /></label
+          ><label>Email address * (@gmail.com)<input id="su-email" /></label
+          ><label>Address *<textarea id="su-address"></textarea></label>
+          <label>Password *<input id="su-password" type="password" /></label>
+          <p id="su-rules"></p>
+          <label>Confirm password *<input id="su-confirm" type="password" /></label>
+          <p class="msg" id="signup-msg"></p>
+          <button id="signup-btn">Create account</button
+          ><a class="btn alt" id="to-login" href="index.html">Back to log in</a>
+        </form>
+      </section>
+    </main>
+    <footer><b>Rewear IT</b><br />Buy preloved, waste less.</footer>
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/signup.js"></script>
+  </body>
+</html>

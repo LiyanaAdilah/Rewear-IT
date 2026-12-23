@@ -1,0 +1,166 @@
+/* Styles: common */
+:root {
+  --m: #6e7f5e;
+  --ml: #a8c9a0;
+  --s: #d56b7a;
+  --sl: #f7c6cf;
+  --c: #fff6ee;
+  --clay: #e2ded6;
+  --t: #33402b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--c);
+  color: var(--t);
+  font:
+    15px/1.5 "Trebuchet MS",
+    sans-serif;
+}
+.top {
+  background: var(--sl);
+  text-align: center;
+  padding: 6px;
+  font-size: 13px;
+}
+header {
+  background: #fff;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+h1 {
+  margin: 0;
+  font:
+    italic 700 28px Georgia,
+    serif;
+  color: var(--m);
+}
+h2,
+h3 {
+  font-family: Georgia, serif;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--clay);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--t);
+}
+label {
+  display: block;
+  margin-top: 10px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 10px 0 0;
+}
+fieldset input {
+  width: auto;
+}
+fieldset label {
+  display: inline;
+  margin-right: 14px;
+}
+button {
+  background: var(--s);
+  color: #fff;
+  border: 1px solid var(--s);
+  border-radius: 6px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 8px 4px 0 0;
+}
+button.alt {
+  background: #fff;
+  color: var(--m);
+  border-color: var(--ml);
+}
+nav button,
+nav button.alt {
+  background: none;
+  border: 0;
+  color: var(--t);
+  margin: 0;
+  padding: 8px;
+}
+nav button:hover {
+  color: var(--s);
+}
+.box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.narrow {
+  max-width: 440px;
+  margin: 30px auto;
+}
+.msg {
+  color: #a8324a;
+  font-weight: 700;
+  white-space: pre-line;
+}
+.ok {
+  color: var(--m);
+}
+footer {
+  background: var(--m);
+  color: #fff;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+}
+[hidden] {
+  display: none !important;
+}
+.top {
+  background: repeating-linear-gradient(90deg, #f7c6cf 0 28px, #fff6ee 28px 56px);
+  padding: 10px;
+  font-weight: 700;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 3px dashed var(--ml);
+}
+
+/* Links that look like the old buttons */
+nav a {
+  color: var(--t);
+  text-decoration: none;
+  padding: 8px;
+}
+nav a:hover {
+  color: var(--s);
+}
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid var(--ml);
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-weight: 700;
+  margin: 8px 4px 0 0;
+  background: #fff;
+  color: var(--m);
+}
